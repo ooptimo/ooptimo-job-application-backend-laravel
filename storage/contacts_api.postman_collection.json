@@ -1,0 +1,48 @@
+{
+    "info": {
+        "name": "Ooptimo Contacts API",
+        "_postman_id": "abcd1234-5678-efgh-ijkl-1234567890",
+        "description": "Postman collection for Ooptimo Contacts API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Create Contact",
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"David Rodriguez\",\n  \"email\": \"david@rodriguez.com\",\n  \"phone\": \"610180280\"\n}"
+                },
+                "url": { "raw": "http://localhost:8082/api/contacts", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "contacts"] }
+            }
+        },
+        {
+            "name": "List Contacts",
+            "request": { "method": "GET", "url": { "raw": "http://localhost:8082/api/contacts", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "contacts"] } }
+        },
+        {
+            "name": "Get Contact by ID",
+            "request": { "method": "GET", "url": { "raw": "http://localhost:8082/api/contacts/1", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "contacts", "1"] } }
+        },
+        {
+            "name": "Update Contact",
+            "request": {
+                "method": "PUT",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"David R.\",\n  \"email\": \"david@rodriguez.com\",\n  \"phone\": \"987654321\"\n}" },
+                "url": { "raw": "http://localhost:8082/api/contacts/1", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "contacts", "1"] }
+            }
+        },
+        {
+            "name": "Delete Contact",
+            "request": {
+                "method": "DELETE",
+                "url": { "raw": "http://localhost:8082/api/contacts/1", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "contacts", "1"] }
+            }
+        }
+    ]
+}
